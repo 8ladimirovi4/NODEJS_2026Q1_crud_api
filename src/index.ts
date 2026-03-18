@@ -2,7 +2,7 @@ import { buildApp } from './app.js';
 import { config } from './config/index.js';
 
 const startServer = async (): Promise<void> => {
-  const app = buildApp({ logger: true });
+  const app = await buildApp({ logger: true });
 
   try {
     await app.listen({
