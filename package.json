@@ -15,8 +15,8 @@
   "type": "module",
   "main": "",
   "scripts": {
-    "build": "esbuild src/index.ts --bundle --platform=node --outfile=build/index.js",
-    "start:dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --packages=external --outfile=build/index.js",
+    "start:dev": "npx tsx watch src/index.ts",
     "start:prod": "npm run build && node build/index.js",
     "start:multi": "npm run build && cross-env CLUSTER_MODE=1 node build/index.js",
     "format": "prettier --write \"src/**/*.{ts,js,json}\"",
