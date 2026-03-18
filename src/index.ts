@@ -1,12 +1,33 @@
-const obj = {
-  a: 1,
-  b: 2,
-  c: 3,
+import { buildApp } from './app.js';
+import { config } from './config/index.js';
+
+const startServer = async (): Promise<void> => {
+  const app = buildApp({ logger: true });
+
+  try {
+    await app.listen({
+      port: config.PORT,
+      host: config.HOST || 'localhost',
+    });
+    console.log(`Server works in PORT ${config.PORT}`);
+  } catch (err) {
+    app.log.error(err);
+    process.exit(1);
+  }
+
+  const listeners = ['SIGINT', 'SIGTERM'];
+  for (const signal of listeners) {
+    process.on(signal, () => {
+      void (async () => {
+        try {
+          await app.close();
+        } catch (error) {
+          console.error(error);
+        }
+        process.exit(0);
+      })();
+    });
+  }
 };
-console.log('========>', obj);
 
-function fn(a: number): number {
-  return a;
-}
-
-fn(4);
+startServer().catch((error) => console.error(error));
