@@ -7,14 +7,20 @@ export const productIdParams = {
 } as const;
 
 export const productBodySchema = {
-  type: 'object' as const,
+  type: 'object',
   properties: {
-    name: { type: 'string' as const },
-    description: { type: 'string' as const },
-    price: { type: 'number' as const, minimum: 0.01 },
-    category: { type: 'string' as const },
-    inStock: { type: 'boolean' as const },
+    name: { type: 'string' },
+    description: { type: 'string' },
+    price: { type: 'number', minimum: 0.01 },
+    category: { type: 'string' },
+    inStock: { type: 'boolean' },
   },
-  required: ['name', 'description', 'price', 'category', 'inStock'] as const,
-  additionalProperties: false as const,
-};
+  required: ['name', 'description', 'price', 'category', 'inStock'],
+  additionalProperties: false,
+} as const;
+
+/** Partial update: same field rules as create, but no required keys (KISS + single source of truth). */
+export const updateProductSchema = {
+  ...productBodySchema,
+  required: [],
+} as const;
