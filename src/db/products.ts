@@ -3,6 +3,10 @@ import type { CreateProductInput, Product, UpdateProductInput } from '../types/p
 
 const products = new Map<string, Product>();
 
+export function clearProducts(): void {
+  products.clear();
+}
+
 export function getAll(): Product[] {
   return Array.from(products.values());
 }
