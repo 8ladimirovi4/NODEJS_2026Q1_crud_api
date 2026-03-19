@@ -40,3 +40,7 @@ coverage/
 *.seed
 *.pid.lock
 .cache/
+
+# Other
+todo.md
+package-lock.json
