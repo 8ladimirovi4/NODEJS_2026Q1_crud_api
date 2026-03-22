@@ -1,3 +1,4 @@
+import cluster from 'node:cluster';
 import { buildApp } from './app.js';
 import { config } from './config/index.js';
 
@@ -18,7 +19,8 @@ export const startServer = async (): Promise<void> => {
       port: listenPort,
       host: listenHost,
     });
-    console.log(`[worker ${process.pid}] Server listening on ${listenHost}:${listenPort}`);
+    const role = cluster.isWorker ? 'worker' : 'server';
+    console.log(`[${role} ${process.pid}] Server listening on ${listenHost}:${listenPort}`);
   } catch (err) {
     app.log.error(err);
     process.exit(1);
