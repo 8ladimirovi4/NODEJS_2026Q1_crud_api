@@ -1,46 +1,47 @@
-import { randomUUID } from 'node:crypto';
+import cluster from 'node:cluster';
 import type { CreateProductInput, Product, UpdateProductInput } from '../types/product.js';
+import { ipcProductRequest } from './ipc-client.js';
+import * as store from './products-store.js';
 
-const products = new Map<string, Product>();
-
-export function clearProducts(): void {
-  products.clear();
+export async function clearProducts(): Promise<void> {
+  if (cluster.isWorker) {
+    await ipcProductRequest<void>({ op: 'clear' });
+    return;
+  }
+  store.clearProducts();
 }
 
-export function getAll(): Product[] {
-  return Array.from(products.values());
+export async function getAll(): Promise<Product[]> {
+  if (cluster.isWorker) {
+    return ipcProductRequest<Product[]>({ op: 'getAll' });
+  }
+  return store.getAll();
 }
 
-export function getById(id: string): Product | undefined {
-  return products.get(id);
+export async function getById(id: string): Promise<Product | undefined> {
+  if (cluster.isWorker) {
+    return ipcProductRequest<Product | undefined>({ op: 'getById', productId: id });
+  }
+  return store.getById(id);
 }
 
-export function create(data: CreateProductInput): Product {
-  const product: Product = {
-    id: randomUUID(),
-    name: data.name,
-    description: data.description,
-    price: data.price,
-    category: data.category,
-    inStock: data.inStock,
-  };
-  products.set(product.id, product);
-  return product;
+export async function create(data: CreateProductInput): Promise<Product> {
+  if (cluster.isWorker) {
+    return ipcProductRequest<Product>({ op: 'create', data });
+  }
+  return store.create(data);
 }
 
-export function update(id: string, data: UpdateProductInput): Product | undefined {
-  const existing = products.get(id);
-  if (!existing) return undefined;
-
-  const updated: Product = {
-    ...existing,
-    ...data,
-    id,
-  };
-  products.set(id, updated);
-  return updated;
+export async function update(id: string, data: UpdateProductInput): Promise<Product | undefined> {
+  if (cluster.isWorker) {
+    return ipcProductRequest<Product | undefined>({ op: 'update', productId: id, data });
+  }
+  return store.update(id, data);
 }
 
-export function remove(id: string): boolean {
-  return products.delete(id);
+export async function remove(id: string): Promise<boolean> {
+  if (cluster.isWorker) {
+    return ipcProductRequest<boolean>({ op: 'remove', productId: id });
+  }
+  return store.remove(id);
 }

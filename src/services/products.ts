@@ -1,23 +1,25 @@
 import { create, getAll, getById, remove, update } from '../db/products.js';
 import type { CreateProductInput, Product, UpdateProductInput } from '../types/product.js';
 
-//add async for start:multi for all methods
-export function getAllProducts(): Product[] {
+export async function getAllProducts(): Promise<Product[]> {
   return getAll();
 }
 
-export function getProductById(productId: string): Product | undefined {
+export async function getProductById(productId: string): Promise<Product | undefined> {
   return getById(productId);
 }
 
-export function createProduct(data: CreateProductInput): Product {
+export async function createProduct(data: CreateProductInput): Promise<Product> {
   return create(data);
 }
 
-export function updateProduct(productId: string, data: UpdateProductInput): Product | undefined {
+export async function updateProduct(
+  productId: string,
+  data: UpdateProductInput
+): Promise<Product | undefined> {
   return update(productId, data);
 }
 
-export function deleteProduct(productId: string): boolean {
+export async function deleteProduct(productId: string): Promise<boolean> {
   return remove(productId);
 }

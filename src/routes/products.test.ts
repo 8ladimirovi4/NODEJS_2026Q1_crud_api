@@ -30,7 +30,7 @@ void test('GET / expected not found message', async (t: TestContext) => {
 });
 
 void test('GET /api/products — empty list', async (t: TestContext) => {
-  clearProducts();
+  await clearProducts();
 
   const app = await buildApp({ logger: false });
   t.after(async () => {
@@ -49,7 +49,7 @@ void test('GET /api/products — empty list', async (t: TestContext) => {
 void test('POST /api/products — newly created record in response', async (t: TestContext) => {
   const app = await buildApp({ logger: false });
   t.after(async () => {
-    clearProducts();
+    await clearProducts();
     await app.close();
   });
 
@@ -67,11 +67,11 @@ void test('POST /api/products — newly created record in response', async (t: T
   assert.deepStrictEqual(body, { id: body.id, ...mockProduct });
 });
 void test('GET /api/products/:productId — return product', async (t: TestContext) => {
-  clearProducts();
+  await clearProducts();
 
   const app = await buildApp({ logger: false });
   t.after(async () => {
-    clearProducts();
+    await clearProducts();
     await app.close();
   });
 

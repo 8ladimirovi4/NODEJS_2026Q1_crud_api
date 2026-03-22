@@ -24,7 +24,7 @@ npm run start:prod
 npm run start:multi
 ```
 
-Запуск нескольких инстансов приложения через Node.js Cluster API с load balancer.
+Запуск через Node.js Cluster API: **load balancer** на `PORT` из `.env`, воркеры Fastify на **`PORT+1`, `PORT+2`, …**; балансировка запросов **round-robin** между воркерами.
 
 ## Другие команды
 
