@@ -41,6 +41,9 @@ coverage/
 *.pid.lock
 .cache/
 
+# Docs (local notes / diagrams)
+docs/
+
 # Other
 todo.md
 package-lock.json
